@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music Lesson Booking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-2xl shadow">
+<h1 class="text-3xl font-bold mb-4 bg-green-500 p-5 w-full">Music Lesson Booking</h1>
+<form id="bookingForm" class="space-y-4">
+<!-- Student Details -->
+<div>
+<label class="block font-semibold">Student Name</label>
+<input type="text" id="name" class="w-full p-2 border rounded" />
+</div>
+
+
+<div>
+<label class="block font-semibold">Age</label>
+<input type="number" id="age" class="w-full p-2 border rounded" />
+<p id="minorText" class="text-sm text-blue-600 hidden">Student is a minor. Guardian details required.</p>
+</div>
+
+
+<div id="guardianSection" class="hidden">
+<label class="block font-semibold">Guardian Name</label>
+<input type="text" id="guardian" class="w-full p-2 border rounded" />
+</div>
+
+
+<div>
+<label class="block font-semibold">Phone Number</label>
+<input type="text" id="phone" class="w-full p-2 border rounded" />
+</div>
+
+
+<div>
+<label class="block font-semibold">Email</label>
+<input type="email" id="email" class="w-full p-2 border rounded" />
+</div>
+
+
+<!-- Date and Time -->
+<div>
+<label class="block font-semibold">Select Date</label>
+<input type="date" id="date" class="w-full p-2 border rounded" />
+</div>
+
+
+<div>
+<label class="block font-semibold">Select Time</label>
+<input type="time" id="time" class="w-full p-2 border rounded" />
+</div>
+
+
+<!-- Lesson Type -->
+<div>
+<label class="block font-semibold">Type of Lesson</label>
+<select id="lessonType" class="w-full p-2 border rounded">
+<option value="">Select</option>
+<option value="Piano">Piano</option>
+<option value="Guitar">Guitar</option>
+<option value="Violin">Violin</option>
+</select>
+</div>
+
+
+<!-- Duration -->
+<div>
+    <label class="block font-semibold">Duration (in minutes)</label>
+    <input type="number" id="duration" class="w-full p-2 border rounded" />
+</div>
+<div>
+    <button type="button" id="loadTeachers" class="px-4 py-2 bg-blue-600 text-white rounded">Show Available Teachers</button>
+</div>
+<div id="teacherSection" class="hidden">
+    <label class="block font-semibold">Available Teachers</label>
+    <select id="teacher" class="w-full p-2 border rounded"></select>
+</div>
+<button type="submit" class="w-full bg-green-600 text-white py-2 rounded">Book Lesson</button>
+</form>
+
+<!--Summary-->
+<div id="summary" class="mt-6 hidden bg-green-50 p-4 rounded border border-green-300"></div>
+</div>
+</body>
+<script src="./backup.js"></script>
+</html>
