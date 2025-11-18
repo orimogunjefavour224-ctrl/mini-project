@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" width="device-width" scale="1.0">
+        <title>Mini Project</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <div>
+        <nav class="bg-gray-400 p-4 flex justify-center align-items text-decoration-none gap-5">
+            <h1 class="place-content-start gap-6">WELCOME TO OUR WEBPAGE</h1>
+            <p class=""><img src="./img/phone-call.png"><br><strong>Call Us On 09047527805</strong></p>
+            <p><img src="./img/whatsapp.png"><br><strong>Add our contact on whatsapp(+2349047527805)</strong></p>
+            <p><img src="./img/instagram.png"><br><strong>Check Us out on instagram@harmonymusicschool.ng</strong></p>
+        </nav>
+        <!--container-->
+        <div class="background-image ">
+            <form class="w-[50%] mx-auto my-5 p-3  shadow-sm" id="studentForm">
+                <div class="mb-5 text-center shadow-sm p-2">
+                    <h3 class="text-2xl font-medium">Harmony Music School</h3>
+                    <p class="text-sm text-gray-500 text-black">Book your music lessons today!</p>
+                </div>
+                <div class="mb-3">
+                    <label for="full-name" class="text-black">Full Name</label>
+                    <input type="text" class="border border-gray-300 p-2 w-full" id="inputFullName">
+                    <span class="text-sm text-red-700"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="age" class="text-black">Age</label>
+                    <input type="number" class="border border-gray-300 p-2 w-full" id="inputAge">
+                    <span class="text-sm text-red-700"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="phone-number" class="text-black">Phone Number</label>
+                    <input type="text" class="border border-gray-300 p-2 w-full" id="inputPhone">
+                    <span class="text-sm text-red-700"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="text-black">Email</label>
+                    <input type="email" class="border border-gray-300 p-2 w-full" id="inputEmail">
+                    <span class="text-sm text-red-700"></span>
+                </div>
+            </form>
+            <!--guardian details-->
+            <form class="w-[50%] mx-auto my-5 p-3 shadow-sm">
+                <div class="mb-5 text-center shadow-sm p-2">
+                    <h3 class="text-2xl font-medium">Guardian Details</h3>
+                    <p class="text-sm text-gray-500 text-black">Guardian's should complete this form!</p>
+                </div>
+                <div class="mb-3">
+                    <label for="guardians-name" class="text-black">Full Name</label>
+                    <input type="text" class="border border-gray-300 p-2 w-full" id="inputGuardiansName">
+                    <span class="text-sm text-red-700 hidden" id="guardianNameError">Please enter guardian name</span>
+                </div>
+                <div class="mb-3">
+                    <label for="guardians-phone-number" class="text-black">Phone Number</label>
+                    <input type="text" class="border border-gray-300 p-2 w-full" id="inputGuardianPhoneNumber">
+                    <span class="text-sm text-red-700 hidden" id="guardianPhoneError">Please enter a valid phone number</span>
+                </div>
+                <div class="mb-3">
+                    <label for="guardians-email" class="text-black">Email</label>
+                    <input type="text" class="border border-gray-300 p-2 w-full" id="inputGuardianEmail">
+                    <span class="text-sm text-red-700 hidden" id="guardianEmailError">Please enter a valid email address</address></span>
+                </div>
+                <div>
+                    <button type="submit" class="bg-green-500 p-3 justify-center"> Submit </button>
+                </div>
+            </form>
+            <div id="lessonForm" class="p-8 hidden">
+                <h1 class="text-2xl font-bold text-gray-800 mb-5">Lesson Details</h1>
+                <form id="lessonDetailsForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!--instrument selection-->
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium mb-3 text-gray-800">Select Instrument</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="lesson-type-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer transition duration-200 hover:border-primary" data-type="piano">
+                                    <div class="flex flex-col items-center">
+                                        <i class="fas fa-music text-3xl text-primary mb-2"></i>
+                                        <h3 class="font-medium text-gray-800">Piano</h3>
+                                        <p class="text-sm text-gray-600 mt-1">40k/hour</p>
+                                    </div>
+                                </div>
+                                <div class="lesson-type-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer transition duration-200 hover:border-primary" data-type="guitar">
+                                    <div class="flex flex-col items-center">
+                                        <i class="fas fa-music text-3xl text-primary mb-2"></i>
+                                        <h3 class="font-medium text-gray-800">Guitar</h3>
+                                        <p class="text-sm text-gray-600 mt-1">35k/hour</p>
+                                    </div>
+                                </div>
+                                 <div class="lesson-type-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer transition duration-200 hover:border-primary" data-type="violin">
+                                    <div class="flex flex-col items-center">
+                                        <i class="fas fa-music text-3xl text-primary mb-2"></i>
+                                        <h3 class="font-medium text-gray-800">Violin</h3>
+                                        <p class="text-sm text-gray-600 mt-1">45k/hour</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="lessonType" name="lessonType" required>
+                            <p class="text-red-700 text-sm mt-1 hidden" id="lessonTypeError">Please Select An Instrument</p>
+                        </div>
+                        <!--date selection-->
+                        <div>
+                            <label for="lessonDate" class="block text-sm font-medium text-gray-800 mb-1">Preferred Date</label>
+                             <input type="date" id="lessonDate" name="lessonDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                              <p class="text-red-700 text-sm mt-1 hidden" id="dateError">Please select a valid date</p>
+                        </div>
+                        <!--duration selection-->
+                        <div>
+                            <label for="duration" class="block text-sm font-medium text-gray-700 mb-1">Lesson Duration *</label>
+                             <select id="duration" name="duration" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="">Select duration</option>
+                                <option value="30">30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60">60 minutes</option>
+                                <option value="90">90 minutes</option>
+                             </select>
+                             <p class="text-red-700 text-sm mt-1 hidden" id="durationError">Please select a duration</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" id="backToStudent" class="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-400 transition duration-200">
+                            <i class="fas fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button type="button" id="nextToTeacher" class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition duration-200">
+                            Next <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!--teacher selection-->
+            <div id="teacherForm" class="p-8 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Select Teacher & Time</h2>
+                
+                <div id="loadingTeachers" class="text-center py-8">
+                    <i class="fas fa-spinner fa-spin text-3xl text-primary mb-4"></i>
+                    <p>Loading available teachers and time slots...</p>
+                </div>
+                <div id="teachersContainer" class="hidden">
+                    <!-- Teachers will be populated here -->
+                </div>
+                 <div id="noSlotsMessage" class="hidden text-center py-8">
+                    <i class="fas fa-calendar-times text-4xl text-gray-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-700 mb-2">No Available Slots</h3>
+                    <p class="text-gray-600">Sorry, there are no available slots for your selected criteria. Please try a different date, duration, or instrument.</p>
+                    <button id="changeCriteria" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition duration-200">
+                        Change Criteria
+                    </button>
+                </div>
+                 <div class="mt-8 flex justify-between">
+                    <button type="button" id="backToLesson" class="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-400 transition duration-200">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                    </button>
+                </div>
+            </div>
+            <!--confirmation-->
+             <div id="confirmation" class="p-8 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Booking Confirmation</h2>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 text-2xl mr-3"></i>
+                        <h3 class="text-lg font-bold text-green-800">Your lesson has been booked successfully!</h3>
+                    </div>
+                </div>
+             <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Lesson Summary</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                            <h4 class="font-medium text-gray-700">Student Information</h4>
+                            <div id="summaryStudent" class="mt-2 text-gray-600">
+                                <!-- Student details will be populated here -->
+                            </div>
+                    </div>
+                    <div>
+                            <h4 class="font-medium text-gray-700">Lesson Details</h4>
+                            <div id="summaryLesson" class="mt-2 text-gray-600">
+                                <!-- Lesson details will be populated here -->
+                            </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                     <div class="flex justify-between items-center">
+                         <span class="text-lg font-bold text-gray-800">Total Cost:</span>
+                         <span id="totalCost" class="text-2xl font-bold text-primary">$0</span>
+                     </div>
+                </div>
+             </div>
+             <div class="mt-8 flex justify-between">
+                 <button type="button" id="backToTeacher" class="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-gray-400 transition duration-200">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                 </button>
+                  <button type="button" id="newBooking" class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition duration-200">
+                        Book Another Lesson
+                  </button>
+             </div>
+        </div>
+        </div>
+    </body>
+    <!--footer-->
+    <footer class="bg-gray-400 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-music text-xl"></i>
+                    <h2 class="text-xl font-bold">Harmony Music School</h2>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-black-400">4 CRESENT LAND AVENUE, IKEJA LAGOS</p>
+                    <p class="text-black-400">contact@harmonymusic.com | (+234) 90-475-27-805</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-black-400">
+                <p>&copy; 2025 Harmony Music School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</html>
